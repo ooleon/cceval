@@ -1,0 +1,30 @@
+[project]
+name = "cceval"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "ooleon", email = "ooleon@hotmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "fastapi>=0.128.0",
+    "httpx>=0.28.1",
+    "numpy>=2.4.1",
+    "pandas>=2.3.3",
+    "uvicorn>=0.40.0",
+]
+
+[project.scripts]
+cceval = "cceval:main"
+
+[build-system]
+requires = ["uv_build>=0.9.16,<0.10.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest-cov>=7.0.0",
+]
+[tool.pytest.ini_options]
+addopts = "--maxfail=3 --cov=cceval"
